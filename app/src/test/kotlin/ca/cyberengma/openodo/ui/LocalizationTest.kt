@@ -94,6 +94,8 @@ class LocalizationTest {
             R.string.empty_garage_title,
             R.string.settings_appearance,
             R.string.stats_total_cost,
+            R.string.conv_economy,
+            R.string.settings_converter,
         ).forEach { id ->
             assertTrue("same value for ${en.resources.getResourceEntryName(id)}", en.getString(id) != pl.getString(id))
         }

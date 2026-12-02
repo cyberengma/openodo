@@ -371,4 +371,19 @@
         <item quantity="many">%1$d pominiętych wierszy</item>
         <item quantity="other">%1$d pominiętego wiersza</item>
     </plurals>
+
+    <!-- Przelicznik -->
+    <string name="settings_converter">Przelicznik jednostek</string>
+    <string name="settings_converter_detail">Zużycie paliwa, objętość i odległość</string>
+    <string name="title_converter">Przelicznik jednostek</string>
+    <string name="conv_input">Wartość</string>
+    <string name="conv_invalid">Podaj liczbę większą od zera</string>
+    <string name="conv_economy">Zużycie paliwa</string>
+    <string name="conv_volume">Objętość</string>
+    <string name="conv_distance">Odległość</string>
+    <string name="unit_l_per_100km">l/100 km</string>
+    <string name="unit_km_per_l">km/l</string>
+    <string name="unit_mpg_us">MPG (US)</string>
+    <string name="unit_mpg_uk">MPG (UK)</string>
+    <string name="cd_choose_currency">Wybierz walutę</string>
 </resources>

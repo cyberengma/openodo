@@ -51,6 +51,8 @@ import ca.cyberengma.openodo.core.fuel.FuelStats
 import ca.cyberengma.openodo.core.fuel.FuelStatsResult
 import ca.cyberengma.openodo.core.fuel.Economy
 import ca.cyberengma.openodo.core.fuel.PriceStats
+import ca.cyberengma.openodo.core.fuel.FuelEconomyConversion
+import ca.cyberengma.openodo.core.fuel.FuelEconomyUnit
 import ca.cyberengma.openodo.core.model.*
 import ca.cyberengma.openodo.core.money.Money
 import ca.cyberengma.openodo.core.money.CurrencyMinorDigits
@@ -142,10 +144,11 @@ fun OpenOdoApp(viewModel: AppViewModel) {
             }
             composable(Destination.RECORDS.route) { RecordsScreen(state, viewModel, Modifier, null) {} }
             composable(Destination.REMINDERS.route) { RemindersScreen(state, viewModel, Modifier, false) {} }
-            composable(Destination.SETTINGS.route) { SettingsScreen(state, viewModel, Modifier, { navController.navigate(Destination.VEHICLES.route) }, { navController.navigate(Destination.DATA.route) }, { navController.navigate(Destination.TYPES.route) }) }
+            composable(Destination.SETTINGS.route) { SettingsScreen(state, viewModel, Modifier, { navController.navigate(Destination.VEHICLES.route) }, { navController.navigate(Destination.DATA.route) }, { navController.navigate(Destination.TYPES.route) }, { navController.navigate("converter") }) }
             composable(Destination.STATS.route) { StatisticsScreen(state, viewModel, Modifier) }
             composable(Destination.DATA.route) { PortabilityScreen(viewModel, Modifier) }
             composable(Destination.TYPES.route) { RecordTypesScreen(viewModel, Modifier) }
+            composable("converter") { ConverterScreen(Modifier) }
             composable("fuel/new") {
                 state.vehicles.firstOrNull { it.id == state.activeVehicleId }?.let { vehicle ->
                     FuelForm(vehicle, viewModel, { viewModel.saveFuel(it); navController.popBackStack() }, { navController.popBackStack() }, Modifier)
@@ -441,7 +444,7 @@ private fun VehicleForm(save: (Vehicle) -> Unit, cancel: () -> Unit, modifier: M
                 item { Text(stringResource(R.string.label_energy_unit), style = MaterialTheme.typography.titleSmall) }
                 item { FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { EnergyUnit.entries.forEach { FilterChip(energy == it, { energy = it }, label = { Text(energyLabel(it)) }) } } }
             }
-            item { TextField(currency, { currency = it.uppercase().take(3) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.label_currency_iso)) }, singleLine = true) }
+            item { CurrencyField(currency) { currency = it } }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedButton(onClick = requestCancel, Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
@@ -1294,12 +1297,13 @@ private fun ReminderCard(r: Reminder, s: ReminderStatus, name: String, v: Vehicl
 // ---------- Settings / Stats / Portability ----------
 
 @Composable
-private fun SettingsScreen(state: ShellState, vm: AppViewModel, modifier: Modifier, onVehicles: () -> Unit, onData: () -> Unit, onTypes: () -> Unit) {
+private fun SettingsScreen(state: ShellState, vm: AppViewModel, modifier: Modifier, onVehicles: () -> Unit, onData: () -> Unit, onTypes: () -> Unit, onConverter: () -> Unit) {
     val themeMode by vm.themeMode.collectAsState()
     ScreenHeader(stringResource(R.string.title_settings), modifier) {
         LazyColumn(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item { SettingsRow(stringResource(R.string.settings_active_vehicle), state.vehicles.firstOrNull { it.id == state.activeVehicleId }?.currency ?: stringResource(R.string.no_vehicle)) }
             item { SettingsRow(stringResource(R.string.settings_vehicles), stringResource(R.string.settings_vehicles_detail), onVehicles) }
+            item { SettingsRow(stringResource(R.string.settings_converter), stringResource(R.string.settings_converter_detail), onConverter) }
             item {
                 Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1507,17 +1511,10 @@ private fun PortabilityScreen(vm: AppViewModel, modifier: Modifier) {
                     )
                 }
                 item {
-                    TextField(
-                        value = currency,
-                        onValueChange = { code ->
-                            val normalized = code.uppercase().take(3)
-                            currency = normalized
-                            preview = p.copy(domain = p.domain.withCurrency(normalized))
-                        },
-                        Modifier.fillMaxWidth(),
-                        label = { Text(stringResource(R.string.label_currency_iso)) },
-                        singleLine = true,
-                    )
+                    CurrencyField(currency) { normalized ->
+                        currency = normalized
+                        preview = p.copy(domain = p.domain.withCurrency(normalized))
+                    }
                 }
                 if (p.domain.recordTypes.isNotEmpty()) {
                     item {
@@ -1572,6 +1569,166 @@ private fun fuelTypeLabel(t: FuelType): String = stringResource(
         FuelType.FUEL -> R.string.fuel_type_fuel
         FuelType.ELECTRIC -> R.string.fuel_type_electric
         FuelType.HYBRID -> R.string.fuel_type_hybrid
+    },
+)
+
+// ---------- Converter ----------
+
+private val COMMON_CURRENCIES = listOf(
+    "PLN", "EUR", "USD", "GBP", "CHF", "CZK", "SEK", "NOK", "DKK", "HUF", "UAH", "CAD", "AUD", "JPY",
+)
+
+/** Editable ISO code with a dropdown of common currencies, including PLN. */
+@Composable
+private fun CurrencyField(currency: String, modifier: Modifier = Modifier, onCurrency: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box(modifier) {
+        TextField(
+            currency,
+            { onCurrency(it.uppercase().take(3)) },
+            Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.label_currency_iso)) },
+            singleLine = true,
+            trailingIcon = {
+                IconButton(onClick = { expanded = true }) {
+                    Icon(Icons.Filled.ArrowDropDown, contentDescription = stringResource(R.string.cd_choose_currency))
+                }
+            },
+        )
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            COMMON_CURRENCIES.forEach { code ->
+                DropdownMenuItem(text = { Text(code) }, onClick = { onCurrency(code); expanded = false })
+            }
+        }
+    }
+}
+
+@Composable
+private fun ConverterScreen(modifier: Modifier) {
+    val locale = Locale.getDefault()
+    ScreenHeader(stringResource(R.string.title_converter), modifier) {
+        LazyColumn(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item { EconomyConverter(locale) }
+            item { VolumeConverter(locale) }
+            item { DistanceConverter(locale) }
+        }
+    }
+}
+
+@Composable
+private fun ConverterValue(value: String, onValue: (String) -> Unit) {
+    TextField(
+        value,
+        onValue,
+        Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.conv_input)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        singleLine = true,
+    )
+}
+
+@Composable
+private fun ConverterResult(label: String, value: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun ConverterInvalid() {
+    Text(
+        stringResource(R.string.conv_invalid),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.error,
+    )
+}
+
+@Composable
+private fun EconomyConverter(locale: Locale) {
+    var input by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf(FuelEconomyUnit.LITRES_PER_100_KM) }
+    SectionCard {
+        Text(stringResource(R.string.conv_economy), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            FuelEconomyUnit.entries.forEach { option ->
+                FilterChip(unit == option, { unit = option }, label = { Text(economyUnitLabel(option)) })
+            }
+        }
+        ConverterValue(input) { input = it }
+        val parsed = VehicleValueFormatter.parseDecimal(input, locale)
+        if (input.isNotBlank() && (parsed == null || parsed.signum() <= 0)) {
+            ConverterInvalid()
+        } else if (parsed != null) {
+            FuelEconomyUnit.entries.forEach { target ->
+                val converted = FuelEconomyConversion.convert(parsed, unit, target, 3)
+                if (converted != null) {
+                    ConverterResult(economyUnitLabel(target), VehicleValueFormatter.formatDecimal(converted, locale, 3))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VolumeConverter(locale: Locale) {
+    var input by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf(VolumeUnit.LITRES) }
+    SectionCard {
+        Text(stringResource(R.string.conv_volume), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            VolumeUnit.entries.forEach { option ->
+                FilterChip(unit == option, { unit = option }, label = { Text(volumeLabel(option)) })
+            }
+        }
+        ConverterValue(input) { input = it }
+        val parsed = VehicleValueFormatter.parseDecimal(input, locale)
+        if (input.isNotBlank() && (parsed == null || parsed.signum() <= 0)) {
+            ConverterInvalid()
+        } else if (parsed != null) {
+            val millilitres = Millilitres.of(parsed, unit)
+            VolumeUnit.entries.forEach { target ->
+                ConverterResult(volumeLabel(target), VehicleValueFormatter.formatDecimal(millilitres.to(target), locale, 3))
+            }
+        }
+    }
+}
+
+@Composable
+private fun DistanceConverter(locale: Locale) {
+    var input by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf(DistanceUnit.KILOMETRES) }
+    SectionCard {
+        Text(stringResource(R.string.conv_distance), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            DistanceUnit.entries.forEach { option ->
+                FilterChip(unit == option, { unit = option }, label = { Text(distanceLabel(option)) })
+            }
+        }
+        ConverterValue(input) { input = it }
+        val parsed = VehicleValueFormatter.parseDecimal(input, locale)
+        if (input.isNotBlank() && (parsed == null || parsed.signum() <= 0)) {
+            ConverterInvalid()
+        } else if (parsed != null) {
+            val metres = when (unit) {
+                DistanceUnit.METRES -> Metres(parsed.setScale(0, java.math.RoundingMode.HALF_EVEN).toLong())
+                DistanceUnit.KILOMETRES -> Metres.kilometres(parsed)
+                DistanceUnit.MILES -> Metres.miles(parsed)
+            }
+            DistanceUnit.entries.forEach { target ->
+                ConverterResult(distanceLabel(target), VehicleValueFormatter.formatDecimal(metres.to(target), locale, 3))
+            }
+        }
+    }
+}
+
+@Composable
+private fun economyUnitLabel(unit: FuelEconomyUnit): String = stringResource(
+    when (unit) {
+        FuelEconomyUnit.LITRES_PER_100_KM -> R.string.unit_l_per_100km
+        FuelEconomyUnit.KM_PER_LITRE -> R.string.unit_km_per_l
+        FuelEconomyUnit.MPG_US -> R.string.unit_mpg_us
+        FuelEconomyUnit.MPG_UK -> R.string.unit_mpg_uk
     },
 )
 

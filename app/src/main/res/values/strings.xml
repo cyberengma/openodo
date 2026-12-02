@@ -357,4 +357,19 @@
         <item quantity="one">%1$d skipped</item>
         <item quantity="other">%1$d skipped</item>
     </plurals>
+
+    <!-- Converter -->
+    <string name="settings_converter">Unit converter</string>
+    <string name="settings_converter_detail">Fuel economy, volume, and distance</string>
+    <string name="title_converter">Unit converter</string>
+    <string name="conv_input">Value</string>
+    <string name="conv_invalid">Enter a number greater than zero</string>
+    <string name="conv_economy">Fuel economy</string>
+    <string name="conv_volume">Volume</string>
+    <string name="conv_distance">Distance</string>
+    <string name="unit_l_per_100km">L/100 km</string>
+    <string name="unit_km_per_l">km/L</string>
+    <string name="unit_mpg_us">MPG (US)</string>
+    <string name="unit_mpg_uk">MPG (UK)</string>
+    <string name="cd_choose_currency">Choose currency</string>
 </resources>

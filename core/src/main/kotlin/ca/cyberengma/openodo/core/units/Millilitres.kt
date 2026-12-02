@@ -25,6 +25,13 @@ value class Millilitres(val value: Long) {
         BigDecimal(value).divide(perUnit, CONVERSION_SCALE, RoundingMode.HALF_EVEN)
 
     companion object {
+        fun of(amount: BigDecimal, unit: VolumeUnit): Millilitres = when (unit) {
+            VolumeUnit.MILLILITRES -> Millilitres(amount.setScale(0, RoundingMode.HALF_EVEN).toLong())
+            VolumeUnit.LITRES -> litres(amount)
+            VolumeUnit.US_GALLONS -> usGallons(amount)
+            VolumeUnit.UK_GALLONS -> ukGallons(amount)
+        }
+
         fun litres(amount: BigDecimal): Millilitres =
             amount.multiply(MILLILITRES_PER_LITRE).setScale(0, RoundingMode.HALF_EVEN).toLong().let(::Millilitres)
 
