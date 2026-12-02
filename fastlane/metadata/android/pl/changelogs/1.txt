@@ -1,0 +1,8 @@
+OpenOdo 0.1.0 — prywatny dziennik pojazdu działający offline.
+
+• Zapisuj tankowania i ładowanie; podaj ilość oraz cenę albo koszt, a drugie pole uzupełni się automatycznie.
+• Wspólna historia paliwa, serwisów, napraw i ulepszeń, z wydatkami obejmującymi kilka usług.
+• Przypomnienia o serwisie, które resetują się automatycznie po zapisaniu pracy.
+• Statystyki: koszt łączny, zużycie paliwa i podział wydatków na kategorie.
+• Import CSV z Drivvo / Fuelio, kopia zapasowa i przywracanie JSON, eksport CSV.
+• Jasny i ciemny motyw.

@@ -1,0 +1,12 @@
+OpenOdo to prywatny dziennik pojazdu działający offline, dla osób, które chcą,
+aby dane o tankowaniu, ładowaniu, serwisie, wydatkach i przypomnieniach
+zostawały na ich urządzeniu.
+
+Śledź paliwo płynne i ładowanie pojazdów elektrycznych z dokładnymi jednostkami
+i kosztami. Prowadź jedną, wspólną historię serwisów, napraw, ulepszeń i innych
+prac. Twórz przypomnienia, które resetują się automatycznie po zapisaniu
+pasującej pracy. Sprawdzaj zużycie paliwa, koszty i statystyki trendów oraz
+importuj istniejące dane CSV z Drivvo lub Fuelio.
+
+OpenOdo nie wymaga konta i nie ma reklam, analityki, trackerów, synchronizacji
+z chmurą ani połączenia z siecią. To wolne oprogramowanie na licencji GPL-3.0-only.

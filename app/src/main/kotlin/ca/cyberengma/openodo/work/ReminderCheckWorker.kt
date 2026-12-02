@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import ca.cyberengma.openodo.MainActivity
+import ca.cyberengma.openodo.R
 import ca.cyberengma.openodo.core.model.FuelEntry
 import ca.cyberengma.openodo.core.model.ExpenseRecord
 import ca.cyberengma.openodo.core.model.Vehicle
@@ -28,6 +29,7 @@ import ca.cyberengma.openodo.data.RecordTypeRepository
 import ca.cyberengma.openodo.data.ReminderRepository
 import ca.cyberengma.openodo.data.VehicleRepository
 import ca.cyberengma.openodo.ui.VehicleValueFormatter
+import ca.cyberengma.openodo.ui.recordTypeName
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -60,14 +62,14 @@ class ReminderCheckWorker(context: Context, params: WorkerParameters) : Coroutin
         val entry = EntryPointAccessors.fromApplication(app, WorkerEntryPoint::class.java)
         val today = LocalDate.now()
         val vehicles = entry.vehicles().observeActive().first()
-        val typeNames = entry.recordTypes().observeAll().first().associate { it.id to it.name }
+        val typeNames = entry.recordTypes().observeAll().first().associate { it.id to app.recordTypeName(it) }
 
         vehicles.forEach { vehicle ->
             val reminders = entry.reminders().observeForVehicle(vehicle.id).first()
             val fuels = entry.fuels().observeForVehicle(vehicle.id).first()
             val expenses = entry.expenses().observeForVehicle(vehicle.id).first()
             DueReminders.of(vehicle, reminders, fuels, expenses, today).forEach { due ->
-                val typeName = typeNames[due.reminder.typeId] ?: "Service"
+                val typeName = typeNames[due.reminder.typeId] ?: app.getString(R.string.record_type_fallback)
                 post(notifications, vehicle, typeName, due.reminder.id, due.status)
             }
         }
@@ -84,16 +86,29 @@ class ReminderCheckWorker(context: Context, params: WorkerParameters) : Coroutin
         val overdue = status.state == ReminderState.OVERDUE
         val parts = mutableListOf<String>()
         status.remainingDays?.let { days ->
-            parts += if (days < 0) "${-days} days overdue" else "$days days left"
+            val count = days.toInt()
+            parts += if (days < 0) {
+                applicationContext.resources.getQuantityString(R.plurals.days_overdue, -count, -count)
+            } else {
+                applicationContext.resources.getQuantityString(R.plurals.days_left, count, count)
+            }
         }
         status.remainingDistance?.let { distance ->
             val formatted = VehicleValueFormatter.formatDistance(distance, vehicle.distanceUnit, Locale.getDefault())
             val symbol = distanceSymbol(vehicle.distanceUnit)
-            parts += if (distance.value < 0) "$formatted $symbol overdue" else "$formatted $symbol left"
+            parts += if (distance.value < 0) {
+                applicationContext.getString(R.string.distance_overdue, formatted, symbol)
+            } else {
+                applicationContext.getString(R.string.distance_left, formatted, symbol)
+            }
         }
-        val text = parts.joinToString(" • ").ifBlank { "Maintenance due" }
+        val text = parts.joinToString(" • ").ifBlank { applicationContext.getString(R.string.notif_maintenance_due) }
 
-        val title = if (overdue) "$typeName overdue" else "$typeName due soon"
+        val title = if (overdue) {
+            applicationContext.getString(R.string.notif_title_overdue, typeName)
+        } else {
+            applicationContext.getString(R.string.notif_title_due_soon, typeName)
+        }
         val icon = ca.cyberengma.openodo.R.drawable.ic_stat_reminder
 
         ensureChannel(notificationManager())
@@ -115,7 +130,11 @@ class ReminderCheckWorker(context: Context, params: WorkerParameters) : Coroutin
 
     private fun ensureChannel(manager: NotificationManager) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "Maintenance reminders", NotificationManager.IMPORTANCE_DEFAULT)
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                applicationContext.getString(R.string.notif_channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            )
             manager.createNotificationChannel(channel)
         }
     }

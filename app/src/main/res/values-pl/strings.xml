@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nawigacja -->
+    <string name="nav_vehicles">Pojazdy</string>
+    <string name="nav_dashboard">Pulpit</string>
+    <string name="nav_records">Historia</string>
+    <string name="nav_reminders">Przypomnienia</string>
+    <string name="nav_settings">Ustawienia</string>
+    <string name="nav_statistics">Statystyki</string>
+    <string name="nav_data">Dane</string>
+    <string name="nav_record_types">Typy</string>
+
+    <!-- Tytuły -->
+    <string name="title_vehicles">Pojazdy</string>
+    <string name="title_history">Historia</string>
+    <string name="title_reminders">Przypomnienia</string>
+    <string name="title_settings">Ustawienia</string>
+    <string name="title_record_types">Typy wpisów</string>
+    <string name="title_statistics">Statystyki</string>
+    <string name="title_vehicle_statistics">Statystyki: %1$s</string>
+    <string name="title_portability">Import i eksport</string>
+    <string name="eyebrow_offline_data">Dane offline</string>
+    <string name="title_add_vehicle">Dodaj pojazd</string>
+    <string name="title_edit_vehicle">Edytuj pojazd</string>
+    <string name="title_add_fuel">Dodaj tankowanie</string>
+    <string name="title_edit_fuel">Edytuj tankowanie</string>
+    <string name="title_add_expense">Dodaj wydatek</string>
+    <string name="title_edit_expense">Edytuj wydatek</string>
+    <string name="title_add_reminder">Dodaj przypomnienie</string>
+    <string name="title_edit_reminder">Edytuj przypomnienie</string>
+
+    <!-- Akcje -->
+    <string name="action_save">Zapisz</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_add">Dodaj</string>
+    <string name="action_edit">Edytuj</string>
+    <string name="action_delete">Usuń</string>
+    <string name="action_delete_permanently">Usuń trwale</string>
+    <string name="action_discard">Odrzuć</string>
+    <string name="action_keep_editing">Kontynuuj edycję</string>
+    <string name="action_clear">Wyczyść</string>
+    <string name="action_remove">Usuń</string>
+    <string name="action_enable">Włącz</string>
+    <string name="action_reset">Resetuj</string>
+    <string name="action_ok">OK</string>
+    <string name="action_add_vehicle">Dodaj pojazd</string>
+    <string name="action_add_fuel">Dodaj tankowanie</string>
+    <string name="action_add_expense">Dodaj wydatek</string>
+    <string name="action_add_reminder">Dodaj przypomnienie</string>
+    <string name="action_apply_import">Zastosuj import</string>
+    <string name="action_create_json_backup">Utwórz kopię zapasową JSON</string>
+    <string name="action_restore_json_backup">Przywróć kopię zapasową JSON</string>
+    <string name="action_export_fuel_csv">Eksportuj tankowania (CSV)</string>
+    <string name="action_export_expense_csv">Eksportuj wydatki (CSV)</string>
+    <string name="action_import_csv">Importuj CSV z Drivvo / Fuelio</string>
+    <string name="action_attach_receipt">Dołącz paragon</string>
+    <string name="action_replace_receipt">Zamień paragon</string>
+
+    <!-- Opisy dla czytników ekranu -->
+    <string name="cd_close">Zamknij</string>
+    <string name="cd_add_vehicle">Dodaj pojazd</string>
+    <string name="cd_add_record">Dodaj wpis</string>
+    <string name="cd_add_reminder">Dodaj przypomnienie</string>
+    <string name="cd_add_type">Dodaj typ</string>
+    <string name="cd_edit">Edytuj</string>
+    <string name="cd_delete">Usuń</string>
+    <string name="cd_deactivate">Dezaktywuj</string>
+    <string name="cd_activate">Aktywuj</string>
+
+    <!-- Komunikaty -->
+    <string name="msg_press_back_exit">Naciśnij ponownie „Wstecz”, aby wyjść</string>
+    <string name="msg_no_receipt_app">Brak aplikacji, która otworzy ten paragon</string>
+    <string name="msg_no_operation">Nie wykonano jeszcze żadnej operacji</string>
+    <string name="msg_json_backup_created">Utworzono kopię zapasową JSON</string>
+    <string name="msg_could_not_read_backup">Nie udało się odczytać kopii zapasowej</string>
+    <string name="msg_backup_restored">Kopia zapasowa została przywrócona</string>
+    <string name="msg_backup_restore_failed">Nie udało się przywrócić kopii zapasowej</string>
+    <string name="msg_fuel_csv_exported">Wyeksportowano tankowania do CSV</string>
+    <string name="msg_expense_csv_exported">Wyeksportowano wydatki do CSV</string>
+    <string name="msg_could_not_read_file">Nie udało się odczytać wybranego pliku</string>
+    <string name="msg_review_import">Sprawdź import przed zastosowaniem</string>
+    <string name="msg_import_applied">Import zastosowany</string>
+
+    <!-- Okna dialogowe -->
+    <string name="dlg_discard_title">Odrzucić zmiany?</string>
+    <string name="dlg_discard_text">Niezapisane zmiany zostaną utracone.</string>
+    <string name="dlg_delete_vehicle_title">Trwale usunąć pojazd „%1$s”?</string>
+    <string name="dlg_delete_vehicle_text">Pojazd zostanie trwale usunięty wraz z tankowaniami, wydatkami i przypomnieniami. Tej operacji nie można cofnąć.</string>
+    <string name="dlg_delete_fuel_title">Usunąć tankowanie?</string>
+    <string name="dlg_delete_fuel_text">Usunąć wpis „%1$s” z dnia %2$s? Tej operacji nie można cofnąć.</string>
+    <string name="dlg_delete_expense_title">Usunąć wydatek?</string>
+    <string name="dlg_delete_expense_text">Usunąć ten wydatek? Pasujące przypomnienia zostaną powiązane z najnowszym pozostałym wpisem albo stracą punkt odniesienia. Tej operacji nie można cofnąć.</string>
+
+    <!-- Puste ekrany -->
+    <string name="empty_garage_title">Twój garaż jest pusty</string>
+    <string name="empty_garage_text">Dodaj pierwszy pojazd, aby zacząć prywatny dziennik offline.</string>
+    <string name="empty_no_reminders">Brak przypomnień</string>
+    <string name="empty_no_reminders_text">Dodaj interwał powiązany z typem usługi.</string>
+    <string name="empty_no_records">Brak wpisów</string>
+    <string name="empty_no_records_text">Dodaj tankowanie, ładowanie lub wydatek, aby budować historię.</string>
+
+    <!-- Pulpit -->
+    <string name="dash_setup_title">Dodaj pierwszy pojazd</string>
+    <string name="dash_setup_text">OpenOdo przechowuje dziennik na tym urządzeniu.</string>
+    <string name="dash_go_vehicles">Przejdź do pojazdów</string>
+    <string name="dash_active_reminders">Aktywne przypomnienia</string>
+    <string name="dash_no_reminders">Brak przypomnień</string>
+    <string name="dash_no_reminders_text">Dodaj interwał serwisowy, żeby być na bieżąco.</string>
+    <string name="dash_recent_fuel">Ostatnie tankowania</string>
+    <string name="dash_no_fuel">Brak historii tankowań</string>
+    <string name="dash_no_fuel_text">Zapisz pierwsze tankowanie lub ładowanie.</string>
+    <string name="hero_current_reading">AKTUALNY PRZEBIEG</string>
+    <string name="quick_fuel">Tankowanie</string>
+    <string name="quick_expense">Wydatek</string>
+    <string name="quick_reminder">Przypomnienie</string>
+
+    <!-- Etykiety -->
+    <string name="label_archived">Zarchiwizowane</string>
+    <string name="label_active">Aktywny</string>
+    <string name="label_vehicle_name">Nazwa pojazdu</string>
+    <string name="label_make">Marka</string>
+    <string name="label_model">Model</string>
+    <string name="label_year">Rok</string>
+    <string name="label_fuel_type">Rodzaj paliwa</string>
+    <string name="label_distance_unit">Jednostka odległości</string>
+    <string name="label_volume_unit">Jednostka objętości</string>
+    <string name="label_energy_unit">Jednostka energii</string>
+    <string name="label_currency_iso">Waluta (kod ISO)</string>
+    <string name="label_total_cost">Koszt całkowity (%1$s)</string>
+    <string name="label_odometer">Przebieg (%1$s)</string>
+    <string name="label_volume">Ilość (%1$s)</string>
+    <string name="label_energy">Energia (%1$s)</string>
+    <string name="label_interval_distance">Interwał przebiegu (%1$s)</string>
+    <string name="label_unit_price">Cena jednostkowa</string>
+    <string name="label_date">Data</string>
+    <string name="label_notes_optional">Notatki (opcjonalnie)</string>
+    <string name="label_description_optional">Opis (opcjonalnie)</string>
+    <string name="label_gas_station">Stacja paliw</string>
+    <string name="label_fuel_grade">Gatunek paliwa (opcjonalnie)</string>
+    <string name="label_new_item">Nowe: %1$s</string>
+    <string name="label_category">Kategoria</string>
+    <string name="label_services">Usługi</string>
+    <string name="label_cost_per_service">Koszt za usługę</string>
+    <string name="label_performed_by">Wykonane przez</string>
+    <string name="label_shop_name">Nazwa warsztatu / mechanika</string>
+    <string name="label_warranty_optional">Gwarancja do (opcjonalnie)</string>
+    <string name="label_service_type">Typ usługi</string>
+    <string name="label_interval_months">Interwał (miesiące)</string>
+    <string name="label_active_reminder">Aktywne przypomnienie</string>
+    <string name="label_record_type">Typ wpisu</string>
+    <string name="label_type_name">Nazwa typu</string>
+    <string name="label_liquid_fuel">Paliwo płynne</string>
+    <string name="label_electric_charging">Ładowanie elektryczne</string>
+    <string name="label_with_currency">%1$s (%2$s)</string>
+    <string name="label_receipt">Paragon</string>
+    <string name="placeholder_station">Wybierz lub szybko dodaj stację</string>
+    <string name="placeholder_grade">Wybierz lub szybko dodaj gatunek</string>
+    <string name="hint_fuel_split">Podaj ilość oraz cenę jednostkową lub koszt całkowity — drugie pole uzupełni się automatycznie.</string>
+    <string name="hint_whichever_first">Liczy się interwał, który nastąpi pierwszy</string>
+    <string name="clear_selection">Wyczyść wybór</string>
+    <string name="quick_add">Szybkie dodanie</string>
+
+    <!-- Jednostki i rodzaje paliwa -->
+    <string name="unit_metres">Metry (m)</string>
+    <string name="unit_kilometres">Kilometry (km)</string>
+    <string name="unit_miles">Mile (mi)</string>
+    <string name="unit_millilitres">Mililitry (mL)</string>
+    <string name="unit_litres">Litry (L)</string>
+    <string name="unit_us_gallons">Galony amerykańskie (gal)</string>
+    <string name="unit_uk_gallons">Galony brytyjskie (gal)</string>
+    <string name="unit_watt_hours">Watogodziny (Wh)</string>
+    <string name="unit_kilowatt_hours">Kilowatogodziny (kWh)</string>
+    <string name="fuel_type_fuel">Paliwo</string>
+    <string name="fuel_type_electric">Elektryczny</string>
+    <string name="fuel_type_hybrid">Hybrydowy</string>
+    <string name="fuel_default_label">Paliwo</string>
+    <string name="charging_default_label">Ładowanie</string>
+
+    <!-- Kategorie i filtry -->
+    <string name="category_service">Serwis</string>
+    <string name="category_repair">Naprawa</string>
+    <string name="category_upgrade">Ulepszenie</string>
+    <string name="category_other">Inne</string>
+    <string name="filter_all">Wszystkie</string>
+    <string name="filter_fuel">Paliwo</string>
+    <string name="filter_with_count">%1$s (%2$d)</string>
+
+    <!-- Stany przypomnień -->
+    <string name="status_ok">OK</string>
+    <string name="status_due_soon">Wkrótce</string>
+    <string name="status_overdue">Po terminie</string>
+    <string name="status_inactive">Nieaktywne</string>
+    <string name="status_unanchored">Bez punktu odniesienia</string>
+
+    <!-- Wpisy i formularze -->
+    <string name="item_volume">Objętość: %1$s %2$s</string>
+    <string name="item_energy">Energia: %1$s %2$s</string>
+    <string name="item_unit_price">Cena jednostkowa: %1$s</string>
+    <string name="item_cost">Koszt: %1$s %2$s</string>
+    <string name="item_total">Razem: %1$s %2$s</string>
+    <string name="item_line_cost">%1$s: %2$s %3$s</string>
+    <string name="item_shop">Warsztat</string>
+    <string name="item_self">Samodzielnie</string>
+    <string name="item_warranty_until">Gwarancja do %1$s</string>
+    <string name="full_charge">Pełne naładowanie</string>
+    <string name="full_tank">Pełny bak</string>
+    <string name="missed_fill">Pominięte</string>
+    <string name="missed_fill_up">Pominięte tankowanie</string>
+    <string name="state_receipt_attached">Paragon dołączony</string>
+    <string name="err_fuel_invalid">Podaj poprawną datę, przebieg, ilość, koszt i (opcjonalnie) cenę jednostkową</string>
+    <string name="err_expense_invalid">Wybierz co najmniej jedną usługę i podaj jej koszt, przebieg oraz datę</string>
+    <string name="err_choose_service_type">Wybierz typ usługi</string>
+    <string name="record_type_select">Wybierz typ</string>
+    <string name="record_type_fallback">Serwis</string>
+
+    <!-- Przypomnienia -->
+    <string name="reminder_enable_notifications">Włącz powiadomienia, aby dostawać alerty o przypomnieniach.</string>
+    <string name="interval_none">Brak interwału</string>
+    <string name="interval_months_short">%1$d mies.</string>
+    <string name="interval_every">Co %1$s</string>
+    <string name="word_or">lub</string>
+    <string name="reminder_due_date">Termin: %1$s</string>
+    <string name="reminder_due_at">Termin przy przebiegu: %1$s %2$s</string>
+    <string name="distance_past_due">%1$s %2$s po terminie</string>
+    <string name="distance_left">Do terminu: %1$s %2$s</string>
+    <string name="distance_overdue">%1$s %2$s po terminie</string>
+
+    <!-- Powiadomienia -->
+    <string name="notif_channel_name">Przypomnienia o serwisie</string>
+    <string name="notif_title_overdue">%1$s – po terminie</string>
+    <string name="notif_title_due_soon">%1$s – wkrótce</string>
+    <string name="notif_maintenance_due">Czas na serwis</string>
+
+    <!-- Ustawienia -->
+    <string name="settings_active_vehicle">Aktywny pojazd</string>
+    <string name="no_vehicle">Brak pojazdu</string>
+    <string name="settings_vehicles">Pojazdy</string>
+    <string name="settings_vehicles_detail">Zarządzaj swoim garażem</string>
+    <string name="settings_appearance">Wygląd</string>
+    <string name="settings_appearance_detail">Wybierz motyw albo użyj ustawienia urządzenia.</string>
+    <string name="theme_system">Systemowy</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="settings_record_types">Typy wpisów</string>
+    <string name="settings_record_types_detail">Zarządzaj typami: serwis, naprawa, ulepszenie i inne</string>
+    <string name="settings_backup">Kopia zapasowa i migracja</string>
+    <string name="settings_backup_detail">JSON • CSV • Drivvo • Fuelio</string>
+    <string name="settings_privacy">Prywatność</string>
+    <string name="settings_privacy_detail">Offline • zero śledzenia</string>
+
+    <!-- Statystyki -->
+    <string name="stats_period_3m">3 mies.</string>
+    <string name="stats_period_6m">6 mies.</string>
+    <string name="stats_period_1y">1 rok</string>
+    <string name="stats_period_2y">2 lata</string>
+    <string name="stats_total_cost">Koszt łączny</string>
+    <string name="stats_fuel_plus_expenses">Paliwo + wydatki</string>
+    <string name="stats_by_day">Dziennie: %1$s</string>
+    <string name="stats_by_km">Na km: %1$s</string>
+    <string name="stats_by_day_by_km">Dziennie: %1$s • Na km: %1$s</string>
+    <string name="per_day_format">%1$s/dzień</string>
+    <string name="per_km_format">%1$s/km</string>
+    <string name="stats_refueling">Tankowania</string>
+    <string name="stats_cost">Koszt: %1$s</string>
+    <string name="stats_volume">Objętość: %1$s L</string>
+    <string name="stats_avg_fill">Średnio na tankowanie: %1$s L</string>
+    <string name="stats_efficiency">Wydajność: %1$s km/L</string>
+    <string name="stats_expenses">Wydatki</string>
+    <string name="stats_breakdown_line">%1$s — dzień %2$s — km %3$s</string>
+
+    <!-- Import i eksport -->
+    <string name="portability_intro">Trzymaj dane lokalnie i w przenośnym formacie.</string>
+    <string name="import_preview_title">Podgląd importu</string>
+    <string name="import_summary">%1$s • %2$s • %3$s • %4$s</string>
+    <string name="import_type_wiring_title">Przypisanie typów wydatków</string>
+    <string name="import_type_wiring_text">Wybierz, gdzie pojawi się każdy typ z Drivvo, zanim zastosujesz import.</string>
+    <string name="report_details_title">Szczegóły raportu</string>
+    <string name="report_row">Wiersz %1$d: %2$s</string>
+
+    <!-- Walidacja -->
+    <string name="validation_missing_measurement">Podaj ilość zgodną z rodzajem wpisu</string>
+    <string name="validation_both_measurements">Podaj ilość paliwa albo energię, nie obie naraz</string>
+    <string name="validation_non_positive_measurement">Ilość musi być większa od zera</string>
+    <string name="validation_negative_cost">Koszt nie może być ujemny</string>
+    <string name="validation_no_line_items">Wybierz co najmniej jeden typ usługi</string>
+    <string name="validation_future_date">Data nie może być w przyszłości</string>
+    <string name="validation_no_interval">Ustaw interwał przebiegu lub miesięczny</string>
+    <string name="validation_non_positive_interval">Interwał musi być większy od zera</string>
+    <string name="validation_negative_distance">Przebieg nie może być ujemny</string>
+    <string name="validation_odometer_decreased">Przebieg jest niższy niż wcześniejszy odczyt</string>
+    <string name="validation_generic">Sprawdź wprowadzone wartości</string>
+
+    <!-- Domyślne typy wpisów (w bazie zapisane pod angielskimi kluczami) -->
+    <string name="type_oil_change">Wymiana oleju</string>
+    <string name="type_oil_filter">Filtr oleju</string>
+    <string name="type_air_filter">Filtr powietrza</string>
+    <string name="type_cabin_filter">Filtr kabinowy</string>
+    <string name="type_brake_pads">Klocki hamulcowe</string>
+    <string name="type_brake_fluid">Płyn hamulcowy</string>
+    <string name="type_tire_rotation">Rotacja opon</string>
+    <string name="type_wheel_alignment">Geometria kół</string>
+    <string name="type_coolant">Płyn chłodniczy</string>
+    <string name="type_spark_plugs">Świece zapłonowe</string>
+    <string name="type_transmission_fluid">Olej przekładniowy</string>
+    <string name="type_timing_belt">Pasek rozrządu</string>
+    <string name="type_battery">Akumulator</string>
+    <string name="type_general_inspection">Przegląd ogólny</string>
+    <string name="type_engine">Silnik</string>
+    <string name="type_transmission">Skrzynia biegów</string>
+    <string name="type_electrical">Instalacja elektryczna</string>
+    <string name="type_body">Nadwozie</string>
+    <string name="type_suspension">Zawieszenie</string>
+    <string name="type_exhaust">Wydech</string>
+    <string name="type_cooling">Chłodzenie</string>
+    <string name="type_other">Inne</string>
+    <string name="type_wheels_tires">Felgi i opony</string>
+    <string name="type_brakes">Hamulce</string>
+    <string name="type_audio">Audio</string>
+    <string name="type_lighting">Oświetlenie</string>
+    <string name="type_body_kit">Body kit</string>
+    <string name="type_performance">Osiągi</string>
+    <string name="type_insurance">Ubezpieczenie</string>
+    <string name="type_registration">Rejestracja pojazdu</string>
+    <string name="type_inspection_fee">Opłata za przegląd</string>
+    <string name="type_parking">Parking</string>
+    <string name="type_tolls">Opłaty drogowe</string>
+    <string name="type_fine">Mandat</string>
+    <string name="type_wash">Myjnia</string>
+    <string name="type_accessories">Akcesoria</string>
+
+    <!-- Liczba mnoga -->
+    <plurals name="days_overdue">
+        <item quantity="one">%1$d dzień po terminie</item>
+        <item quantity="few">%1$d dni po terminie</item>
+        <item quantity="many">%1$d dni po terminie</item>
+        <item quantity="other">%1$d dnia po terminie</item>
+    </plurals>
+    <plurals name="days_past_due">
+        <item quantity="one">%1$d dzień po terminie</item>
+        <item quantity="few">%1$d dni po terminie</item>
+        <item quantity="many">%1$d dni po terminie</item>
+        <item quantity="other">%1$d dnia po terminie</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Do terminu: %1$d dzień</item>
+        <item quantity="few">Do terminu: %1$d dni</item>
+        <item quantity="many">Do terminu: %1$d dni</item>
+        <item quantity="other">Do terminu: %1$d dnia</item>
+    </plurals>
+    <plurals name="import_fuel_count">
+        <item quantity="one">%1$d tankowanie</item>
+        <item quantity="few">%1$d tankowania</item>
+        <item quantity="many">%1$d tankowań</item>
+        <item quantity="other">%1$d tankowania</item>
+    </plurals>
+    <plurals name="import_expense_count">
+        <item quantity="one">%1$d wydatek</item>
+        <item quantity="few">%1$d wydatki</item>
+        <item quantity="many">%1$d wydatków</item>
+        <item quantity="other">%1$d wydatku</item>
+    </plurals>
+    <plurals name="import_warning_count">
+        <item quantity="one">%1$d ostrzeżenie</item>
+        <item quantity="few">%1$d ostrzeżenia</item>
+        <item quantity="many">%1$d ostrzeżeń</item>
+        <item quantity="other">%1$d ostrzeżenia</item>
+    </plurals>
+    <plurals name="import_skipped_count">
+        <item quantity="one">%1$d pominięty wiersz</item>
+        <item quantity="few">%1$d pominięte wiersze</item>
+        <item quantity="many">%1$d pominiętych wierszy</item>
+        <item quantity="other">%1$d pominiętego wiersza</item>
+    </plurals>
+</resources>
