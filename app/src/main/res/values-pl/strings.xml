@@ -4,7 +4,7 @@
     <string name="nav_vehicles">Pojazdy</string>
     <string name="nav_dashboard">Pulpit</string>
     <string name="nav_records">Historia</string>
-    <string name="nav_reminders">Przypomnienia</string>
+    <string name="nav_reminders">Alerty</string>
     <string name="nav_settings">Ustawienia</string>
     <string name="nav_statistics">Statystyki</string>
     <string name="nav_data">Dane</string>
@@ -257,7 +257,7 @@
     <string name="stats_fuel_plus_expenses">Paliwo + wydatki</string>
     <string name="stats_by_day">Dziennie: %1$s</string>
     <string name="stats_by_km">Na km: %1$s</string>
-    <string name="stats_by_day_by_km">Dziennie: %1$s • Na km: %1$s</string>
+    <string name="stats_by_day_by_km">Dziennie: %1$s • Na km: %2$s</string>
     <string name="per_day_format">%1$s/dzień</string>
     <string name="per_km_format">%1$s/km</string>
     <string name="stats_refueling">Tankowania</string>

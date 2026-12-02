@@ -1658,5 +1658,6 @@ private fun categoryIcon(c: RecordCategory): ImageVector = when (c) {
 
 private fun formatMoney(minor: Long, currency: String): String {
     val digits = CurrencyMinorDigits.of(currency)
-    return java.math.BigDecimal(minor).movePointLeft(digits).setScale(digits).toPlainString()
+    val value = java.math.BigDecimal(minor).movePointLeft(digits).setScale(digits)
+    return VehicleValueFormatter.formatDecimal(value, Locale.getDefault(), digits, digits)
 }

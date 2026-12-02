@@ -257,7 +257,7 @@
     <string name="stats_fuel_plus_expenses">Fuel + expenses</string>
     <string name="stats_by_day">By day: %1$s</string>
     <string name="stats_by_km">By km: %1$s</string>
-    <string name="stats_by_day_by_km">By day: %1$s • By km: %1$s</string>
+    <string name="stats_by_day_by_km">By day: %1$s • By km: %2$s</string>
     <string name="per_day_format">%1$s/day</string>
     <string name="per_km_format">%1$s/km</string>
     <string name="stats_refueling">Refueling</string>
