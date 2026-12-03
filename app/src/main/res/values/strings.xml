@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="nav_vehicles">Vehicles</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_records">Records</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_statistics">Stats</string>
+    <string name="nav_data">Data</string>
+    <string name="nav_record_types">Types</string>
+
+    <!-- Titles -->
+    <string name="title_vehicles">Vehicles</string>
+    <string name="title_history">History</string>
+    <string name="title_reminders">Reminders</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_record_types">Record types</string>
+    <string name="title_statistics">Statistics</string>
+    <string name="title_vehicle_statistics">%1$s statistics</string>
+    <string name="title_portability">Portability</string>
+    <string name="eyebrow_offline_data">Offline data</string>
+    <string name="title_add_vehicle">Add vehicle</string>
+    <string name="title_edit_vehicle">Edit vehicle</string>
+    <string name="title_add_fuel">Add fuel</string>
+    <string name="title_edit_fuel">Edit fuel</string>
+    <string name="title_add_expense">Add expense</string>
+    <string name="title_edit_expense">Edit expense</string>
+    <string name="title_add_reminder">Add reminder</string>
+    <string name="title_edit_reminder">Edit reminder</string>
+
+    <!-- Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_add">Add</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_permanently">Delete permanently</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep editing</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_enable">Enable</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_ok">OK</string>
+    <string name="action_add_vehicle">Add vehicle</string>
+    <string name="action_add_fuel">Add fuel</string>
+    <string name="action_add_expense">Add expense</string>
+    <string name="action_add_reminder">Add reminder</string>
+    <string name="action_apply_import">Apply import</string>
+    <string name="action_create_json_backup">Create JSON backup</string>
+    <string name="action_restore_json_backup">Restore JSON backup</string>
+    <string name="action_export_fuel_csv">Export fuel CSV</string>
+    <string name="action_export_expense_csv">Export expense CSV</string>
+    <string name="action_import_csv">Import Drivvo / Fuelio CSV</string>
+    <string name="action_attach_receipt">Attach receipt</string>
+    <string name="action_replace_receipt">Replace receipt</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_close">Close</string>
+    <string name="cd_add_vehicle">Add vehicle</string>
+    <string name="cd_add_record">Add record</string>
+    <string name="cd_add_reminder">Add reminder</string>
+    <string name="cd_add_type">Add type</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_deactivate">Deactivate</string>
+    <string name="cd_activate">Activate</string>
+
+    <!-- Messages -->
+    <string name="msg_press_back_exit">Press back again to exit</string>
+    <string name="msg_no_receipt_app">No app can open this receipt</string>
+    <string name="msg_no_operation">No portability operation yet</string>
+    <string name="msg_json_backup_created">JSON backup created</string>
+    <string name="msg_could_not_read_backup">Could not read backup</string>
+    <string name="msg_backup_restored">Backup restored</string>
+    <string name="msg_backup_restore_failed">Backup restore failed</string>
+    <string name="msg_fuel_csv_exported">Fuel CSV exported</string>
+    <string name="msg_expense_csv_exported">Expense CSV exported</string>
+    <string name="msg_could_not_read_file">Could not read selected file</string>
+    <string name="msg_review_import">Review import before applying</string>
+    <string name="msg_import_applied">Import applied</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_discard_title">Discard changes?</string>
+    <string name="dlg_discard_text">Your unsaved changes will be lost.</string>
+    <string name="dlg_delete_vehicle_title">Permanently delete %1$s?</string>
+    <string name="dlg_delete_vehicle_text">This permanently deletes the vehicle, its fuel entries, expense records, and reminders. This cannot be undone.</string>
+    <string name="dlg_delete_fuel_title">Delete fuel entry?</string>
+    <string name="dlg_delete_fuel_text">Delete %1$s from %2$s? This cannot be undone.</string>
+    <string name="dlg_delete_expense_title">Delete expense record?</string>
+    <string name="dlg_delete_expense_text">Delete this expense? Matching reminders will be re-anchored to the newest remaining record, or become unanchored. This cannot be undone.</string>
+
+    <!-- Empty states -->
+    <string name="empty_garage_title">Your garage is empty</string>
+    <string name="empty_garage_text">Add your first vehicle to start a private, offline log.</string>
+    <string name="empty_no_reminders">No reminders</string>
+    <string name="empty_no_reminders_text">Add a service interval linked to a service type.</string>
+    <string name="empty_no_records">No records yet</string>
+    <string name="empty_no_records_text">Add fuel, charging, or an expense to build your history.</string>
+
+    <!-- Dashboard -->
+    <string name="dash_setup_title">Set up your first vehicle</string>
+    <string name="dash_setup_text">OpenOdo keeps your log on this device.</string>
+    <string name="dash_go_vehicles">Go to vehicles</string>
+    <string name="dash_active_reminders">Active reminders</string>
+    <string name="dash_no_reminders">No reminders yet</string>
+    <string name="dash_no_reminders_text">Add a service interval to stay ahead.</string>
+    <string name="dash_recent_fuel">Recent fuel</string>
+    <string name="dash_no_fuel">No fuel history</string>
+    <string name="dash_no_fuel_text">Log your first fill-up or charging session.</string>
+    <string name="hero_current_reading">CURRENT READING</string>
+    <string name="quick_fuel">Add fuel</string>
+    <string name="quick_expense">Expense</string>
+    <string name="quick_reminder">Reminder</string>
+
+    <!-- Labels -->
+    <string name="label_archived">Archived</string>
+    <string name="label_active">Active</string>
+    <string name="label_vehicle_name">Vehicle name</string>
+    <string name="label_make">Make</string>
+    <string name="label_model">Model</string>
+    <string name="label_year">Year</string>
+    <string name="label_fuel_type">Fuel type</string>
+    <string name="label_distance_unit">Distance unit</string>
+    <string name="label_volume_unit">Volume unit</string>
+    <string name="label_energy_unit">Energy unit</string>
+    <string name="label_currency_iso">Currency (ISO code)</string>
+    <string name="label_total_cost">Total cost (%1$s)</string>
+    <string name="label_odometer">Odometer (%1$s)</string>
+    <string name="label_volume">Volume (%1$s)</string>
+    <string name="label_energy">Energy (%1$s)</string>
+    <string name="label_interval_distance">Interval distance (%1$s)</string>
+    <string name="label_unit_price">Unit price</string>
+    <string name="label_date">Date</string>
+    <string name="label_notes_optional">Notes (optional)</string>
+    <string name="label_description_optional">Description (optional)</string>
+    <string name="label_gas_station">Gas station</string>
+    <string name="label_fuel_grade">Fuel grade (optional)</string>
+    <string name="label_new_item">New %1$s</string>
+    <string name="label_category">Category</string>
+    <string name="label_services">Services</string>
+    <string name="label_cost_per_service">Cost per service</string>
+    <string name="label_performed_by">Performed by</string>
+    <string name="label_shop_name">Shop / mechanic name</string>
+    <string name="label_warranty_optional">Warranty until (optional)</string>
+    <string name="label_service_type">Service type</string>
+    <string name="label_interval_months">Interval months</string>
+    <string name="label_active_reminder">Active reminder</string>
+    <string name="label_record_type">Record type</string>
+    <string name="label_type_name">Type name</string>
+    <string name="label_liquid_fuel">Liquid fuel</string>
+    <string name="label_electric_charging">Electric charging</string>
+    <string name="label_with_currency">%1$s (%2$s)</string>
+    <string name="label_receipt">Receipt</string>
+    <string name="placeholder_station">Select or quick add a station</string>
+    <string name="placeholder_grade">Select or quick add a grade</string>
+    <string name="hint_fuel_split">Enter the quantity and either unit price or total cost — the other fills in automatically.</string>
+    <string name="hint_whichever_first">Whichever interval comes first</string>
+    <string name="clear_selection">Clear selection</string>
+    <string name="quick_add">Quick add</string>
+
+    <!-- Units and fuel types -->
+    <string name="unit_metres">Metres (m)</string>
+    <string name="unit_kilometres">Kilometres (km)</string>
+    <string name="unit_miles">Miles (mi)</string>
+    <string name="unit_millilitres">Millilitres (mL)</string>
+    <string name="unit_litres">Litres (L)</string>
+    <string name="unit_us_gallons">US gallons (gal)</string>
+    <string name="unit_uk_gallons">UK gallons (gal)</string>
+    <string name="unit_watt_hours">Watt-hours (Wh)</string>
+    <string name="unit_kilowatt_hours">Kilowatt-hours (kWh)</string>
+    <string name="fuel_type_fuel">Fuel</string>
+    <string name="fuel_type_electric">Electric</string>
+    <string name="fuel_type_hybrid">Hybrid</string>
+    <string name="fuel_default_label">Fuel</string>
+    <string name="charging_default_label">Charging</string>
+
+    <!-- Categories and filters -->
+    <string name="category_service">Service</string>
+    <string name="category_repair">Repair</string>
+    <string name="category_upgrade">Upgrade</string>
+    <string name="category_other">Other</string>
+    <string name="filter_all">All</string>
+    <string name="filter_fuel">Fuel</string>
+    <string name="filter_with_count">%1$s (%2$d)</string>
+
+    <!-- Reminder states -->
+    <string name="status_ok">OK</string>
+    <string name="status_due_soon">Due soon</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="status_unanchored">Unanchored</string>
+
+    <!-- Records and forms -->
+    <string name="item_volume">Volume: %1$s %2$s</string>
+    <string name="item_energy">Energy: %1$s %2$s</string>
+    <string name="item_unit_price">Unit price: %1$s</string>
+    <string name="item_cost">Cost: %1$s %2$s</string>
+    <string name="item_total">Total: %1$s %2$s</string>
+    <string name="item_line_cost">%1$s: %2$s %3$s</string>
+    <string name="item_shop">Shop</string>
+    <string name="item_self">Self</string>
+    <string name="item_warranty_until">Warranty until %1$s</string>
+    <string name="full_charge">Full charge</string>
+    <string name="full_tank">Full tank</string>
+    <string name="missed_fill">Missed fill</string>
+    <string name="missed_fill_up">Missed fill-up</string>
+    <string name="state_receipt_attached">Receipt attached</string>
+    <string name="err_fuel_invalid">Use a valid date, odometer, decimal measurement, cost, and optional unit price</string>
+    <string name="err_expense_invalid">Select at least one service and enter its cost, odometer, and date</string>
+    <string name="err_choose_service_type">Choose a service type</string>
+    <string name="record_type_select">Select type</string>
+    <string name="record_type_fallback">Service</string>
+
+    <!-- Reminders -->
+    <string name="reminder_enable_notifications">Enable notifications to get due-reminder alerts.</string>
+    <string name="interval_none">No interval</string>
+    <string name="interval_months_short">%1$d mo</string>
+    <string name="interval_every">Every %1$s</string>
+    <string name="word_or">or</string>
+    <string name="reminder_due_date">Due %1$s</string>
+    <string name="reminder_due_at">Due at %1$s %2$s</string>
+    <string name="distance_past_due">%1$s %2$s past due</string>
+    <string name="distance_left">%1$s %2$s left</string>
+    <string name="distance_overdue">%1$s %2$s overdue</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Maintenance reminders</string>
+    <string name="notif_title_overdue">%1$s overdue</string>
+    <string name="notif_title_due_soon">%1$s due soon</string>
+    <string name="notif_maintenance_due">Maintenance due</string>
+
+    <!-- Settings -->
+    <string name="settings_active_vehicle">Active vehicle</string>
+    <string name="no_vehicle">No vehicle</string>
+    <string name="settings_vehicles">Vehicles</string>
+    <string name="settings_vehicles_detail">Manage your garage</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_detail">Choose a theme or follow your device setting.</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_record_types">Record types</string>
+    <string name="settings_record_types_detail">Manage service, repair, upgrade, and other types</string>
+    <string name="settings_backup">Backup &amp; migration</string>
+    <string name="settings_backup_detail">JSON • CSV • Drivvo • Fuelio</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_detail">Offline-first • zero tracking</string>
+
+    <!-- Statistics -->
+    <string name="stats_period_3m">3M</string>
+    <string name="stats_period_6m">6M</string>
+    <string name="stats_period_1y">1Y</string>
+    <string name="stats_period_2y">2Y</string>
+    <string name="stats_total_cost">Total Cost</string>
+    <string name="stats_fuel_plus_expenses">Fuel + expenses</string>
+    <string name="stats_by_day">By day: %1$s</string>
+    <string name="stats_by_km">By km: %1$s</string>
+    <string name="stats_by_day_by_km">By day: %1$s • By km: %2$s</string>
+    <string name="per_day_format">%1$s/day</string>
+    <string name="per_km_format">%1$s/km</string>
+    <string name="stats_refueling">Refueling</string>
+    <string name="stats_cost">Cost: %1$s</string>
+    <string name="stats_volume">Volume: %1$s L</string>
+    <string name="stats_avg_fill">General average: %1$s L / fill</string>
+    <string name="stats_efficiency">Fuel efficiency: %1$s km/L</string>
+    <string name="stats_expenses">Expenses</string>
+    <string name="stats_breakdown_line">%1$s — day %2$s — km %3$s</string>
+
+    <!-- Portability -->
+    <string name="portability_intro">Keep your data portable and local.</string>
+    <string name="import_preview_title">Import preview</string>
+    <string name="import_summary">%1$s • %2$s • %3$s • %4$s</string>
+    <string name="import_type_wiring_title">Expense type wiring</string>
+    <string name="import_type_wiring_text">Choose where each Drivvo type will appear before applying the import.</string>
+    <string name="report_details_title">Report details</string>
+    <string name="report_row">Row %1$d: %2$s</string>
+
+    <!-- Validation -->
+    <string name="validation_missing_measurement">Enter a quantity that matches the entry type</string>
+    <string name="validation_both_measurements">Enter either a volume or an energy amount, not both</string>
+    <string name="validation_non_positive_measurement">The quantity must be greater than zero</string>
+    <string name="validation_negative_cost">Cost must not be negative</string>
+    <string name="validation_no_line_items">Select at least one service type</string>
+    <string name="validation_future_date">The date cannot be in the future</string>
+    <string name="validation_no_interval">Set a distance or month interval</string>
+    <string name="validation_non_positive_interval">The interval must be greater than zero</string>
+    <string name="validation_negative_distance">The distance cannot be negative</string>
+    <string name="validation_odometer_decreased">The odometer is lower than a previous reading</string>
+    <string name="validation_generic">Check the entered values</string>
+
+    <!-- Default record types (stored under English keys in the database) -->
+    <string name="type_oil_change">oil change</string>
+    <string name="type_oil_filter">oil filter</string>
+    <string name="type_air_filter">air filter</string>
+    <string name="type_cabin_filter">cabin filter</string>
+    <string name="type_brake_pads">brake pads</string>
+    <string name="type_brake_fluid">brake fluid</string>
+    <string name="type_tire_rotation">tire rotation</string>
+    <string name="type_wheel_alignment">wheel alignment</string>
+    <string name="type_coolant">coolant</string>
+    <string name="type_spark_plugs">spark plugs</string>
+    <string name="type_transmission_fluid">transmission fluid</string>
+    <string name="type_timing_belt">timing belt</string>
+    <string name="type_battery">battery</string>
+    <string name="type_general_inspection">general inspection</string>
+    <string name="type_engine">engine</string>
+    <string name="type_transmission">transmission</string>
+    <string name="type_electrical">electrical</string>
+    <string name="type_body">body</string>
+    <string name="type_suspension">suspension</string>
+    <string name="type_exhaust">exhaust</string>
+    <string name="type_cooling">cooling</string>
+    <string name="type_other">other</string>
+    <string name="type_wheels_tires">wheels &amp; tires</string>
+    <string name="type_brakes">brakes</string>
+    <string name="type_audio">audio</string>
+    <string name="type_lighting">lighting</string>
+    <string name="type_body_kit">body kit</string>
+    <string name="type_performance">performance</string>
+    <string name="type_insurance">insurance</string>
+    <string name="type_registration">registration</string>
+    <string name="type_inspection_fee">inspection fee</string>
+    <string name="type_parking">parking</string>
+    <string name="type_tolls">tolls</string>
+    <string name="type_fine">fine</string>
+    <string name="type_wash">wash</string>
+    <string name="type_accessories">accessories</string>
+
+    <!-- Plurals -->
+    <plurals name="days_overdue">
+        <item quantity="one">%1$d day overdue</item>
+        <item quantity="other">%1$d days overdue</item>
+    </plurals>
+    <plurals name="days_past_due">
+        <item quantity="one">%1$d day past due</item>
+        <item quantity="other">%1$d days past due</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <plurals name="import_fuel_count">
+        <item quantity="one">%1$d fuel entry</item>
+        <item quantity="other">%1$d fuel entries</item>
+    </plurals>
+    <plurals name="import_expense_count">
+        <item quantity="one">%1$d expense</item>
+        <item quantity="other">%1$d expenses</item>
+    </plurals>
+    <plurals name="import_warning_count">
+        <item quantity="one">%1$d warning</item>
+        <item quantity="other">%1$d warnings</item>
+    </plurals>
+    <plurals name="import_skipped_count">
+        <item quantity="one">%1$d skipped</item>
+        <item quantity="other">%1$d skipped</item>
+    </plurals>
+</resources>
