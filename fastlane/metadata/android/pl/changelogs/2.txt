@@ -1,0 +1,5 @@
+OpenOdo 0.1.1 — poprawki i powiadomienia o przypomnieniach.
+
+• Przypomnienia o terminie i po terminie wysyłają teraz powiadomienia (wymagana zgoda na powiadomienia).
+• Poprawki importu CSV z Fuelio: znaczniki czasu, przebieg z częścią dziesiętną, jednostki mil, poprawny wybór waluty oraz dzienniki serwisów i wydatków (kosztów).
+• Dodano pole Rok przy dodawaniu i edycji pojazdu.
